@@ -23,7 +23,7 @@ function clearResults() {
   $('result-controls').hidden=true;
   $('pagination').hidden=true;
   $('no-results').hidden=true;
-  $('results-caption').textContent='Your identifier breakdown will appear here.';
+  $('results-caption').textContent='';
   $('form-message').textContent='';
 }
 input.addEventListener('input', () => {
@@ -108,13 +108,27 @@ function render() {
   const pages=Math.max(1,Math.ceil(visible.length/PAGE_SIZE));page=Math.min(page,pages);
   const start=(page-1)*PAGE_SIZE;
   const fragment=document.createDocumentFragment();
-  visible.slice(start,start+PAGE_SIZE).forEach((result,index)=>fragment.append(card(result,visible.length<=5 || (!result.valid&&index===0))));
+  visible.slice(start,start+PAGE_SIZE).forEach(result=>fragment.append(card(result,visible.length===1)));
   $('result-list').replaceChildren(fragment);
   $('no-results').hidden=visible.length!==0;
   $('pagination').hidden=visible.length===0;
-  $('page-status').textContent=`${start+1}-${Math.min(start+PAGE_SIZE,visible.length)} of ${visible.length} · Page ${page}/${pages}`;
+  const range = visible.length
+    ? `Showing ${start+1}–${Math.min(start+PAGE_SIZE,visible.length)} of ${visible.length} matching results`
+    : 'Showing 0 matching results';
+  $('visible-range').textContent=range;
+  $('page-status').textContent=`Page ${page} of ${pages}`;
+  $('invalid-only').setAttribute('aria-pressed',String(filter.value==='invalid'));
   $('previous').disabled=page===1;$('next').disabled=page===pages;
 }
-filter.addEventListener('change',()=>{page=1;render();$('announcement').textContent=`Filter changed to ${filter.selectedOptions[0].textContent}. ${$('page-status').textContent}`;});
+function applyFilter() {
+  page=1;
+  render();
+  $('announcement').textContent=$('visible-range').textContent;
+}
+filter.addEventListener('change',applyFilter);
+$('invalid-only').addEventListener('click',()=>{
+  filter.value=filter.value==='invalid'?'all':'invalid';
+  applyFilter();
+});
 $('previous').addEventListener('click',()=>{page--;render();$('results-title').focus();$('announcement').textContent=$('page-status').textContent;});
 $('next').addEventListener('click',()=>{page++;render();$('results-title').focus();$('announcement').textContent=$('page-status').textContent;});
