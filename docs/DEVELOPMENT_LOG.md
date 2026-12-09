@@ -44,3 +44,9 @@ Yash should describe this honestly in the video: the AI's research cross-check c
 - Visual inspection identified a crowded narrow-screen header. Changed mobile header to a stacked layout and increased result field-label/value sizes. Rechecked after change as recorded in VERIFICATION.md.
 
 Publication and final source checks are recorded in the delivery status and verification notes. No transcript share link or email is created by the development log.
+
+## Publication correction
+
+The initial GitHub Pages run failed at the configuration step because the newly created repository did not yet have Pages enabled. The failed step was inspected, workflow-based Pages was enabled through the GitHub API, and the next requested run succeeded. The live Pages URL then returned HTTP 200. This was an actual deployment setup correction, not a deliberately staged failure.
+
+The website also deployed successfully on Sites. The final public GitHub repository includes the same website source and a workflow that runs the validation tests before publishing `dist/`.

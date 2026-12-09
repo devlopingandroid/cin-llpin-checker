@@ -39,3 +39,15 @@ Same browser, viewport override **390 x 844**; emulation is not a physical-phone
 - No live company/LLP records queried. Historical source examples are not current-record verification.
 - Several government PDFs were accessible only via indexed extracts. Source access and code coverage uncertainty are recorded in RESEARCH.md.
 - Final publication evidence, follow-up visual checks after the small mobile header adjustment, and final test run are appended during handoff.
+
+## Final checks and publication evidence
+
+- Repeated `npm test` after the final interface change: **24 passed, 0 failed**. Raw console output is supplied in the separate submission bundle as `test-results.txt`.
+- Published Sites version 1 from commit `21fd4e4a831d11544e5ac6e2a0b969617bc4f3ce`; deployment returned `succeeded` and URL https://cin-llpin-desk-checker.inquisitivecaribou128.chatgpt.site. Site access was explicitly set to public under the user's deployment request.
+- Opened that published website in the browser. At 390 x 844, sample produced 4 total / 3 format-valid / 1 invalid; no horizontal overflow. Full-page mobile screenshot verified the corrected stacked header and readable field labels/values. At 1440 x 1000, inspected the final empty-state page visually.
+- GitHub API confirmed https://github.com/devlopingandroid/cin-llpin-checker is public, with main as default branch. `git push github main` succeeded.
+- The first GitHub Pages workflow failed at `actions/configure-pages` before Pages was enabled. Enabled workflow-based Pages, dispatched a new run, and confirmed [the subsequent run succeeded](https://github.com/devlopingandroid/cin-llpin-checker/actions/runs/48257834690).
+- https://devlopingandroid.github.io/cin-llpin-checker/ returned HTTP 200 and the expected page title. Browser smoke checks on this primary URL are recorded in the separate final handoff.
+- Tracked-file inspection showed project source/docs/tests only. No credentials, private transcript exports, account data, personal email draft or submission bundle were committed. The Sites manifest contains a project ID, not a secret.
+
+The final documentation-only commit may be later than the deployment commit above; the tested website files were unchanged. See the final submission delivery record for the precise final repository commit and workflow status.

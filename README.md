@@ -2,6 +2,12 @@
 
 An independent FileSure technical assignment prototype for CAs, lawyers, and business owners. Paste one CIN or LLPIN per line, check its format, and inspect the encoded fields or actionable errors. This is not an official FileSure or MCA product.
 
+**Live:** https://devlopingandroid.github.io/cin-llpin-checker/
+
+**Mirror:** https://cin-llpin-desk-checker.inquisitivecaribou128.chatgpt.site
+
+**Public source:** https://github.com/devlopingandroid/cin-llpin-checker
+
 ## Run locally
 
 Install Node.js 20 or later. There are no packages to install and no build step.
