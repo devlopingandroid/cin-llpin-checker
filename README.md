@@ -80,7 +80,7 @@ The deployable website consists of `dist/` only. Any static host can serve it; t
 
 - GitHub Pages: choose GitHub Actions under repository Settings > Pages, then use the included `.github/workflows/pages.yml`. It tests the project and uploads `dist/` as the Pages artifact.
 - Netlify: upload `dist/` or import the repository; publish directory `dist`, no build command.
-- Vercel: import the repository as an Other/static project with output directory `dist` and no build command.
+- Vercel: import this repository or run `npx vercel deploy --prod` from its root. The included `vercel.json` publishes `dist/` without a build step.
 - Sites: `.openai/hosting.json` declares the associated static project. Deployment evidence and the actual URL are recorded separately in the submission handoff; a manifest or expected URL alone does not prove deployment.
 
 Only project code, research, tests and development notes belong in this repository. Private AI conversations, exported account data, credentials and the personal submission bundle must remain outside it.
