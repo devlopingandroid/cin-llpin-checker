@@ -76,11 +76,23 @@ form.addEventListener('submit',async event=>{
     document.querySelector('.results-panel').setAttribute('aria-busy','false');
   }
 });
+function identifierCode(result) {
+  if (!result.valid || result.kind !== 'Company') return element('code',result.normalized);
+
+  // Match the six positions shown in the format guide.
+  const code = element('code',undefined,'segmented-code');
+  const boundaries = [0,1,6,8,12,15,21];
+  boundaries.slice(1).forEach((end,index)=>{
+    code.append(element('span',result.normalized.slice(boundaries[index],end)));
+  });
+  return code;
+}
+
 function card(result, expand) {
   const details=element('details',undefined,'result');details.open=expand;
   const summary=element('summary');
   const identity=element('span',undefined,'result-id');
-  identity.append(element('code',result.normalized));
+  identity.append(identifierCode(result));
   identity.append(element('span',`Line ${result.line} · ${result.kind}${result.duplicateOf?` · Duplicate of line ${result.duplicateOf}`:''}`,'line-meta'));
   summary.append(identity,element('span',result.valid?'Format valid':'Invalid',`badge${result.valid?'':' invalid'}`));
   const body=element('div',undefined,'result-body');
