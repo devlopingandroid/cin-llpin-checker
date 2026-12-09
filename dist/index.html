@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check and decode CIN and LLPIN formats in batches. Independent assignment prototype; no official-record verification.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CIN & LLPIN Desk | Identifier format checker</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to checker</a>
+  <header class="topbar"><div class="shell brand-row"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">ID</span>CIN & LLPIN <strong>Desk</strong></a><span class="prototype">Independent assignment prototype</span></div></header>
+  <main id="main" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">COMPANY IDENTIFIERS, MADE READABLE</p>
+      <h1 id="page-title">A clearer first check.</h1>
+      <p class="lede">Check CIN and LLPIN formats in one place. Understand each identifier and spot errors before your next step.</p>
+      <div class="scope-note"><span class="info-icon" aria-hidden="true">i</span><p><strong>Format checking, not official verification.</strong> A matching format does not prove an entity exists or is active. No MCA records are fetched. <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">Verify records on MCA (opens a new tab)</a>.</p></div>
+    </section>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="panel-heading"><div><h2 id="input-title">Check your identifiers</h2><p>Paste one CIN or LLPIN per line.</p></div><span class="tag">BATCH CHECK</span></div>
+        <form id="checker" novalidate>
+          <label for="identifiers">CINs and LLPINs</label>
+          <p class="input-help" id="input-help">CIN: L17110MH1973PLC019786 · LLPIN: AAA-0001</p>
+          <textarea id="identifiers" name="identifiers" rows="10" spellcheck="false" autocapitalize="characters" autocomplete="off" aria-describedby="input-help input-policy input-count" placeholder="Paste your identifiers here…"></textarea>
+          <div class="input-meta"><span id="input-count">0 identifiers</span><span>500+ lines supported</span></div>
+          <div class="actions"><button class="primary" type="submit" id="check-button">Check identifiers</button><button type="button" class="secondary" id="sample">Try sample</button><button type="button" class="text-button" id="clear">Clear</button></div>
+          <p id="form-message" class="form-message" role="alert"></p>
+        </form>
+        <details class="input-policy" id="input-policy"><summary>How pasted input is handled</summary><p>Surrounding whitespace is trimmed and lowercase ASCII letters become uppercase. Blank lines are skipped. Duplicates stay in the results with their original line numbers. Spaces inside an identifier and unusual characters are flagged, not repaired. Up to 10,000 physical lines per batch.</p></details>
+        <p class="privacy">Checks run in your browser. Input is not sent to a server or saved by this app.</p>
+      </section>
+      <section class="panel results-panel" aria-labelledby="results-title" aria-busy="false">
+        <div class="panel-heading"><div><h2 id="results-title" tabindex="-1">Results</h2><p id="results-caption">Your identifier breakdown will appear here.</p></div><span class="tag">FORMAT ONLY</span></div>
+        <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+        <div id="result-controls" hidden>
+          <div class="stats" aria-label="Batch summary"><div><strong id="total-count">0</strong><span>Checked</span></div><div><strong id="valid-count">0</strong><span>Format valid</span></div><div><strong id="invalid-count">0</strong><span>Invalid</span></div></div>
+          <div class="filter-row"><label for="filter">Show results</label><select id="filter"><option value="all">All identifiers</option><option value="invalid">Invalid only</option><option value="valid">Format valid only</option><option value="duplicates">Duplicates only</option></select></div>
+        </div>
+        <div id="empty-state" class="empty-state"><div class="document-icon" aria-hidden="true"><span></span><span></span><span></span></div><h3>Start with an identifier.</h3><p>Paste a list on the left, or try the sample to see a company, an LLP, and a validation error.</p><div class="example-id"><span>21-character CIN</span><code>L17110MH1973PLC019786</code></div></div>
+        <div id="result-list"></div>
+        <p id="no-results" class="no-results" hidden>No identifiers match this filter. Choose “All identifiers” to see the batch.</p>
+        <nav class="pagination" aria-label="Result pages" id="pagination" hidden><button type="button" class="secondary" id="previous">Previous</button><span id="page-status"></span><button type="button" class="secondary" id="next">Next</button></nav>
+      </section>
+    </div>
+    <section class="reference" aria-labelledby="reference-title"><div><p class="eyebrow">READING THE CODE</p><h2 id="reference-title">What can an identifier tell you?</h2><p>CINs carry structured information. LLPINs are serial identifiers; their state and incorporation year are not encoded.</p></div><div class="cin-anatomy" aria-label="Example CIN segments"><div><code>L</code><span>Listing</span></div><div><code>17110</code><span>Industry</span></div><div><code>MH</code><span>State</span></div><div><code>1973</code><span>Year</span></div><div><code>PLC</code><span>Type</span></div><div><code>019786</code><span>Registration</span></div></div></section>
+    <details class="rules"><summary>Validation rules, sources and limitations</summary><div class="rules-body"><p>CIN: 21 characters, L/U listing indicator, five industry digits, a supported two-letter state/jurisdiction code, four year digits, a supported three-letter company classification, and six registration digits. Years must be non-zero and no later than your device’s current year. Very early years are flagged for record checking.</p><p>LLPIN: three ASCII letters, a hyphen, and four digits (eight characters including the hyphen). Foreign LLP identifiers (FLLPIN) are a separate type and are not validated here. Other alleged variants were not established from authoritative material.</p><p>Industry and registration segments are checked structurally only. The supported code tables are research-based and may not cover future or exceptional allocations. Historical codes are retained. FLC has conflicting descriptions across sources, so its meaning is explicitly left for record verification. Encoded classifications do not establish current legal status, ownership, or the registered office.</p><ul><li><a href="https://www.fiuindia.gov.in/pdfs/quicklinks/User_Manual_Reports_FINGate_Portal.pdf" target="_blank" rel="noopener noreferrer">FIU-IND FINGate reports manual, pp. 70-71</a> — CIN structure and classification codes.</li><li><a href="https://www.mca.gov.in/Ministry/pdf/llpreg_1980.pdf" target="_blank" rel="noopener noreferrer">MCA historical company list</a> — early years and PN examples.</li><li><a href="https://www.mca.gov.in/Ministry/pdf/List%20of%20LLPs-2009.pdf" target="_blank" rel="noopener noreferrer">MCA 2009 LLP list</a> — documented LLPIN examples.</li><li><a href="https://www.caclubindia.com/articles/corporate-identity-number-cin--25559.asp" target="_blank" rel="noopener noreferrer">CAclubIndia CIN explanation</a> — supplemental PN/Pune interpretation.</li></ul><p>Research checked 9 December 2026. Full sources, uncertainty notes, and code tables are in the project repository. No official affiliation with FileSure or MCA.</p></div></details>
+  </main>
+  <footer class="shell footer"><span>Built for careful first checks.</span><span>FileSure technical assignment · Independent prototype</span></footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+.env*
+!.env.example
+*.log
+*.zip
+*.tar.gz
+transcripts/
+private/
+.DS_Store
